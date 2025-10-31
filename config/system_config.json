@@ -1,0 +1,6 @@
+{
+    "face_recognition_threshold": 0.6,
+    "min_plate_confidence": 0.7,
+    "log_level": "INFO",
+    "alert_sound_file": "path/to/alert.mp3"
+}

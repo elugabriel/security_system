@@ -1,0 +1,5 @@
+name,national_id,face_image_filename,status
+John Doe,NIN-2023-98765,john_doe.jpg,wanted
+Jane Smith,NIN-2023-45678,jane_smith.jpg,normal
+Alice Brown,NIN-2023-11223,alice_brown.jpg,missing
+Bob Johnson,NIN-2023-99999,bob_johnson.jpg,normal

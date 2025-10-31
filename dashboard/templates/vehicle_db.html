@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Vehicle Database{% endblock %}
+
+{% block content %}
+    <h2>Vehicle Registration Database</h2>
+    <table class="log-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Plate Number</th>
+                <th>Owner National ID</th>
+                <th>VIN</th>
+                <th>Make</th>
+                <th>Model</th>
+                <th>Color</th>
+                <th>Status</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for vehicle in vehicles %}
+            <tr class="{{ 'alert' if vehicle[7] == 'stolen' }}">
+                <td>{{ vehicle[0] }}</td>
+                <td>{{ vehicle[1] }}</td>
+                <td>{{ vehicle[2] }}</td>
+                <td>{{ vehicle[3] }}</td>
+                <td>{{ vehicle[4] }}</td>
+                <td>{{ vehicle[5] }}</td>
+                <td>{{ vehicle[6] }}</td>
+                <td>{{ vehicle[7] }}</td>
+                <td>{{ vehicle[8] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

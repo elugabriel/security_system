@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Security Dashboard - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <h1>Smart Security System</h1>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/national_database">National Database</a>
+            <a href="/vehicle_database">Vehicle Database</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2023 Smart Security</p>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

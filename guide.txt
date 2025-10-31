@@ -1,0 +1,50 @@
+
+---
+
+### **File: `setup.sh`**
+
+```bash
+#!/bin/bash
+echo "🚀 Starting Raspberry Pi Security System Setup..."
+
+# --- Update and Install OS Dependencies ---
+echo "Updating system and installing OS dependencies..."
+sudo apt update
+sudo apt upgrade -y
+sudo apt install -y python3-pip python3-dev build-essential cmake libopenblas-dev liblapack-dev libjpeg-dev libpng-dev libtiff-dev libavcodec-dev libavformat-dev libswscale-dev libv4l-dev libxvidcore-dev libx264-dev libgtk-3-dev libatlas-base-dev
+sudo apt install -y protobuf-compiler libprotobuf-dev
+
+# --- Create Virtual Environment ---
+echo "Creating Python virtual environment..."
+python3 -m venv venv
+source venv/bin/activate
+
+# --- Install Python Packages ---
+echo "Installing Python packages from requirements.txt..."
+pip install --upgrade pip
+pip install -r requirements.txt
+
+# --- Download dlib models ---
+echo "Downloading dlib facial recognition model..."
+if [ ! -f "models/face_recognition_model.dat" ]; then
+    wget -O models/face_recognition_model.dat "https://github.com/davisking/dlib-models/raw/master/dlib_face_recognition_resnet_model_v1.dat"
+else
+    echo "dlib model already exists."
+fi
+
+if [ ! -f "models/shape_predictor_68_face_landmarks.dat" ]; then
+    wget -O models/shape_predictor_68_face_landmarks.dat "http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2"
+    bzip2 -d models/shape_predictor_68_face_landmarks.dat.bz2
+else
+    echo "shape_predictor_68_face_landmarks.dat already exists."
+fi
+
+echo "✅ Setup Complete!"
+echo "Next steps:"
+echo "1. Configure demo_data/national_db.csv and demo_data/vehicle_db.csv"
+echo "2. Place sample face images in demo_data/sample_faces/"
+echo "3. Run: python3 scripts/seed_database.py"
+echo "4. Configure config/camera_config.json"
+echo "5. Start the system: ./scripts/start_system.sh"
+
+deactivate # Deactivate venv for now

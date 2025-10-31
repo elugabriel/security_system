@@ -1,0 +1,5 @@
+plate_number,owner_national_id,vin,make,model,color,status
+ABC123,NIN-2023-98765,1HGCM82633A123456,Honda,Civic,Red,stolen
+XYZ789,NIN-2023-45678,2HGYD55418H123456,Toyota,Corolla,Blue,registered
+DEF456,NIN-2023-11223,3VWCB71J67M123456,Ford,Fiesta,White,unregistered
+GHI901,NIN-2023-99999,4BMWZ86212F123456,BMW,X5,Black,registered

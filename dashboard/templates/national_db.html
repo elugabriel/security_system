@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}National Database{% endblock %}
+
+{% block content %}
+    <h2>National Person Database</h2>
+    <table class="log-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>National ID</th>
+                <th>Status</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for person in persons %}
+            <tr class="{{ 'alert' if person[3] == 'wanted' }}">
+                <td>{{ person[0] }}</td>
+                <td>{{ person[1] }}</td>
+                <td>{{ person[2] }}</td>
+                <td>{{ person[3] }}</td>
+                <td>{{ person[4] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,9 @@
+{
+    "face_camera_index": 0,
+    "plate_camera_index": 1,
+    "camera_resolution": {
+        "width": 640,
+        "height": 480
+    },
+    "camera_fps": 30
+}
